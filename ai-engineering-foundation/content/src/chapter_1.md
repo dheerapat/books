@@ -66,3 +66,30 @@ curl https://api.openai.com/v1/chat/completions \
   "system_fingerprint": null
 }
 ```
+
+ดังนั้น โดยหลักการเบื้องต้นเราสามารถเรียกใช้งาน LLM จากผู้ให้บริการได้โดยใช้การสร้าง HTTP client ดังตัวอย่างนี้
+
+> จากไฟล์ `chapter_1_ex_1.py`
+
+```python
+api_key = os.environ.get("OPENAI_API_KEY")
+invoke_url = "https://api.openai.com/v1/chat/completions"
+
+headers = {
+    "Authorization": f"Bearer {api_key}",
+    "Accept": "application/json",
+}
+
+payload = {
+  "model": "gpt-6.2-sol",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Say \"BANGKOK\" backward."
+    }
+  ]
+}
+
+response = requests.post(invoke_url, headers=headers, json=payload)
+print(response.json())
+```
